@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Brand palette */
+    --navy: 0.2 0.055 250;
+    --tech-blue: 0.67 0.155 218;
+    --esg-green: 0.74 0.185 152;
+    --gold: 0.78 0.14 80;
+
+    /* Semantic tokens */
+    --background: 0.972 0.006 252;
+    --foreground: 0.18 0.04 252;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 252;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 252;
+    --primary: 0.2 0.055 250;
+    --primary-foreground: 0.972 0.006 252;
+    --secondary: 0.94 0.012 252;
+    --secondary-foreground: 0.2 0.055 250;
+    --muted: 0.93 0.01 252;
+    --muted-foreground: 0.5 0.02 252;
+    --accent: 0.67 0.155 218;
+    --accent-foreground: 0.972 0.006 252;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.014 252;
+    --input: 0.88 0.014 252;
+    --ring: 0.67 0.155 218;
+    --chart-1: 0.67 0.155 218;
+    --chart-2: 0.74 0.185 152;
+    --chart-3: 0.78 0.14 80;
+    --chart-4: 0.6 0.12 280;
+    --chart-5: 0.2 0.055 250;
+    --sidebar: 0.18 0.04 252;
+    --sidebar-foreground: 0.972 0.006 252;
+    --sidebar-primary: 0.67 0.155 218;
+    --sidebar-primary-foreground: 0.972 0.006 252;
+    --sidebar-accent: 0.25 0.055 250;
+    --sidebar-accent-foreground: 0.972 0.006 252;
+    --sidebar-border: 0.3 0.05 250;
+    --sidebar-ring: 0.67 0.155 218;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gradient text utility */
+  .text-gradient-blue {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--tech-blue)),
+      oklch(0.55 0.18 240)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Section heading decorative underline */
+  .heading-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .heading-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 3rem;
+    height: 3px;
+    background: oklch(var(--tech-blue));
+    border-radius: 2px;
+  }
+
+  /* Card hover lift */
+  .card-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px oklch(var(--navy) / 0.12);
+  }
+
+  /* Service card left accent border */
+  .service-card-accent {
+    border-left: 3px solid oklch(var(--tech-blue));
+  }
+
+  /* Nav link hover */
+  .nav-link {
+    position: relative;
+    transition: color 0.2s ease;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: oklch(var(--tech-blue));
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+}
